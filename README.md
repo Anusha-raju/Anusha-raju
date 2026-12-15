@@ -4,9 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anusha-umashankar.vercel.app/">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=2D6A5F&center=true&vCenter=true&width=640&lines=I+build+AI+agents+for+messy+enterprise+data;...and+the+evals+that+keep+them+honest.;Evals+before+features.+A+trace+on+every+run.;Structured+outputs%2C+not+prompt+warnings." alt="Typing intro" />
-  </a>
+  <b>I build AI agents for messy enterprise data, and the evals that keep them honest.</b>
 </p>
 
 <p align="center">
@@ -28,7 +26,6 @@ My habits: evals before features · a trace on every run · structured outputs i
 ---
 
 ### 🧭 How I build an agent
-
 
 ```mermaid
 flowchart LR
@@ -89,8 +86,6 @@ flowchart LR
 
 </details>
 
-</details>
-
 ---
 
 ### 💼 Experience
@@ -139,9 +134,7 @@ flowchart LR
 | **Evals & LLMOps** | LangSmith · Langfuse · RAGAS · LLM-as-Judge · Pytest |
 | **ML & NLP** | PyTorch · Hugging Face Transformers · scikit-learn · XGBoost · causal inference (IPTW) |
 
-
 ---
-
 
 ### 🏅 Recognition & education
 
@@ -150,7 +143,3 @@ flowchart LR
 - 🌍 **UN Open Source Hackathon 2025** · 🎮 **HoyaHacks 2025** (Microsoft track) · 📊 **World Bank DataDive 2024** with DataKind DC
 - 🌟 **Global Leaders Scholarship**, GWU (2024–25)
 - 🎓 **M.S. Data Science**, George Washington University (2026, GPA 3.91) · **B.E. Computer Science**, VTU Bengaluru
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2D6A5F,100:1F3864&height=110&section=footer&text=Human,%20not%20a%20bot%20%E2%80%94%20but%20building%20them.&fontSize=18&fontColor=ffffff&fontAlignY=70" alt="Footer" />
-</p>
