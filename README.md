@@ -19,7 +19,7 @@
 
 ### 👋 Hi, I'm Anusha
 
-Three years of NLP and LLM work in production. These days that means **LangGraph agents that call retrieval tools when they need them**, plus the **tracing and eval loop** that tells me a change made things worse before a user does.
+Three years of NLP and LLM work in production. These days that means **LangGraph agents that call retrieval tools when they need them**, plus the **tracing and eval loop** that tells me a change made things worse before a user does. Lately I've also gone further down the stack: **pretraining data systems and PyTorch training-loop instrumentation**.
 
 My habits: evals before features · a trace on every run · structured outputs instead of prompt warnings · cost and latency on the dashboard from day one.
 
@@ -48,24 +48,24 @@ flowchart LR
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/theschoolofai/era-v5-lab">ERA V5 Lab · Benchmark decontamination</a></h4>
-      Hardened integrity checks for a decontamination pipeline covering <b>126K+ eval items</b> and <b>7.8M n-gram fingerprints</b> across 13 LLM benchmarks. Added a manifest-to-SHA-256 consistency check, a regression test, and 6 missing benchmarks to the registry.
+      <h4><a href="https://github.com/Anusha-raju/Training-Data-Execution-System">LLM Pretraining · Data system &amp; training loop</a></h4>
+      A pretraining data system (tokenized shards, mixture schedule, packing, per-batch token ledger): after a hard kill, resume and replay matched an uninterrupted run <b>event for event</b>, confirmed by 27/27 independently recomputed checks. An <a href="https://github.com/Anusha-raju/Training-loop">instrumented PyTorch training loop</a>: gradient checks to 8.2 digits in float64, gradient norm as a <b>103-step early warning</b> of instability, and fp16 flushing <b>48.1%</b> of gradients against ~0 for bf16. Plus a <a href="https://github.com/Anusha-raju/v5-mixture-plan">40B-model data-mixture plan</a> (~10T tokens) with 1B and 3B proxy ablations and refutation thresholds set in advance.
       <br/><br/>
-      <img src="https://img.shields.io/badge/LLM%20Evaluation-6A4C93?style=flat-square" /> <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" /> <img src="https://img.shields.io/badge/SHA--256-1C3C3C?style=flat-square" />
+      <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" /> <img src="https://img.shields.io/badge/Data%20Mixtures-1F3864?style=flat-square" /> <img src="https://img.shields.io/badge/fp16%20%2F%20bf16-4A5568?style=flat-square" />
     </td>
     <td width="50%" valign="top">
-      <h4><a href="https://bridge.arc.gwu.edu/">BRIDGE</a></h4>
-      Multi-agent clinical training platform. Each persona is its own <b>LangGraph agent</b> with a dedicated retriever, calling <code>search_case_knowledge</code> and <code>web_search</code> on demand. A <code>ScopeAwareReferral</code> schema makes scope of practice a structured output, not a prompt warning.
+      <h4><a href="https://github.com/theschoolofai/era-v5-lab">ERA V5 Lab · Benchmark decontamination</a></h4>
+      Open-source fingerprinting for <b>13 LLM benchmarks</b>: <b>7.8M SHA-256 n-gram hashes</b> over <b>126K+ eval items</b>, with no benchmark text stored. Added a manifest-to-SHA-256 consistency check, a regression test, and 6 missing benchmarks to the registry. The scanner runs at <b>~225 docs/sec</b> with a <b>0.11% false-positive rate</b>.
       <br/><br/>
-      <img src="https://img.shields.io/badge/LangGraph-121212?style=flat-square" /> <img src="https://img.shields.io/badge/Tool--calling%20RAG-2D6A5F?style=flat-square" /> <img src="https://img.shields.io/badge/LLM--as--Judge-4A5568?style=flat-square" />
+      <img src="https://img.shields.io/badge/LLM%20Evaluation-6A4C93?style=flat-square" /> <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white" /> <img src="https://img.shields.io/badge/SHA--256-1C3C3C?style=flat-square" />
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/Anusha-raju/agentic-rag-support">Support Genie</a></h4>
-      Privacy-first, fully offline RAG on <b>Llama 3 via Ollama</b> over a hand-written vector store. No API key and no egress, for runbooks and incident history that can't leave the building.
+      <h4><a href="https://bridge.arc.gwu.edu/">BRIDGE</a></h4>
+      Multi-agent clinical training platform. <b>Four LangGraph persona agents</b>, each with a dedicated retriever, call <code>search_case_knowledge</code> and <code>web_search</code> as tools on demand. A <code>ScopeAwareReferral</code> schema makes scope of practice a structured output for handoffs, not a prompt warning.
       <br/><br/>
-      <img src="https://img.shields.io/badge/Ollama-111111?style=flat-square" /> <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+      <img src="https://img.shields.io/badge/LangGraph-121212?style=flat-square" /> <img src="https://img.shields.io/badge/Tool--calling%20RAG-2D6A5F?style=flat-square" /> <img src="https://img.shields.io/badge/LLM--as--Judge-4A5568?style=flat-square" />
     </td>
     <td width="50%" valign="top">
       <h4><a href="https://github.com/Anusha-raju/GearGuidev2">GearGuide</a></h4>
@@ -80,9 +80,10 @@ flowchart LR
 <summary><b>More projects</b></summary>
 <br/>
 
+- **[Support Genie](https://github.com/Anusha-raju/agentic-rag-support)**: privacy-first, fully offline RAG on Llama 3 via Ollama over a hand-written vector store. No API key and no egress, for runbooks and incident history that can't leave the building.
 - **[Marketing Incrementality Platform](https://github.com/Anusha-raju/marketing-intelligence-platform)**: causal lift measurement across ~99K customers. Propensity modeling plus IPTW showed the naive campaign lift was overstated by ~2.7×.
 - **[Human Activity Recognition](https://github.com/Anusha-raju/Human-Activity-Recognition)**: LRCN-based activity classification from video.
-- **[BPE Tokenizer](https://github.com/Anusha-raju/BPE-tokenizer)** · **[Training Loop](https://github.com/Anusha-raju/Training-loop)** · **[Loss Harness](https://github.com/Anusha-raju/loss_harness)**: from-scratch building blocks for LLM training.
+- **[BPE Tokenizer](https://github.com/Anusha-raju/BPE-tokenizer)** · **[Loss Harness](https://github.com/Anusha-raju/loss_harness)**: from-scratch building blocks for LLM training.
 
 </details>
 
@@ -94,7 +95,10 @@ flowchart LR
 <summary><b>Instructional Technologist, AI/ML Infrastructure</b> · GWU Data Science · <i>Aug 2026 – Present</i></summary>
 <br/>
 
-- Building an **advising assistant** with hybrid dense + sparse retrieval grounded in program documentation, so students get cited answers instead of generic ones.
+- Building an AI advising agent on a **two-tier design**: Qwen 3 32B on an EC2 GPU filters, labels and extracts details from ~15,000 crawled university pages, and Claude on AWS Bedrock handles only quality-critical answers.
+- Raised course-suggestion **hit@1 0.72 → 0.83** and **recall@10 0.75 → 0.81** with hybrid lexical + semantic ranking fused by reciprocal rank fusion (RRF), plus MMR for diverse alternatives.
+- Built an **eval set per component** (172/174 correct on Qwen extraction, hit@1 and nDCG@5 for ranking, 160 unit tests); every ranking change is compared against a baseline before it ships.
+- **The LLM extracts, Python computes**: Claude turns bulletin pages into structured requirement files and plain Python runs the degree audit, so every credit total traces to its source.
 - Run the **AWS ML environments** (EC2, S3, IAM, cost controls) for graduate capstone teams; containerized workspaces took setup from days to hours.
 - Scope and de-risk applied AI capstones with faculty and industry sponsors.
 
@@ -104,8 +108,8 @@ flowchart LR
 <summary><b>Research Assistant</b> · LAiSER, GWU · <i>Feb 2025 – May 2026</i></summary>
 <br/>
 
-- **FAISS-based similarity search** over 10,000+ job descriptions, mapped to the **ESCO** and **O\*NET** skill taxonomies with a Neo4j graph for cross-taxonomy alignment.
-- Shipped it as a **multi-tenant API on AWS** (FastAPI, Lambda, S3, EC2) with Docker and GitHub Actions CI/CD: **3× research throughput**, and time-to-demo from weeks to a live public product.
+- Productionized **LLM skill extraction on AWS** with **FAISS search** over 10,000+ job descriptions, mapped to the **ESCO** and **O\*NET** skill taxonomies with a Neo4j graph for cross-taxonomy alignment.
+- Shipped **agentic tool-calling workflows** as a **multi-tenant API** (FastAPI, Lambda, SQS, S3, EC2) with Docker and GitHub Actions CI/CD: **3× research throughput**, and time-to-demo from weeks to a live public product.
 - Presented the architecture to **150+ attendees at Badge Summit 2025**.
 
 </details>
@@ -114,8 +118,9 @@ flowchart LR
 <summary><b>Machine Learning Engineer</b> · Ideapoke (now Chesz.ai) · <i>May 2022 – Nov 2023</i></summary>
 <br/>
 
-- Rebuilt the NER pipeline behind **Signalz**, which turns news, patents and papers into market and technology signals: **+40% extraction accuracy, −60% processing time**.
-- Replaced brittle rule-based extraction with **RAG (LangChain + GPT)** producing structured output from large-scale unstructured web data.
+- Raised entity-extraction accuracy **40%** by **fine-tuning a transformer** on domain entities for **Signalz**, which turns news, patents and papers into market and technology signals.
+- Cut document-to-signal processing time **60%** by rebuilding preprocessing and **batching transformer inference**.
+- Built production **RAG APIs (LangChain + GPT)** that turn unstructured web data into structured output across 30+ industry verticals, replacing brittle rule-based extraction.
 - Built a contextual search engine that retrieved on **query intent rather than keyword match**, across 30+ industries.
 
 </details>
@@ -130,9 +135,11 @@ flowchart LR
 
 | | |
 |---|---|
-| **Agents & retrieval** | LangGraph · LangChain · MCP · Hybrid retrieval (BM25 + dense) · Ollama · Neo4j · FAISS · pgvector |
-| **Evals & LLMOps** | LangSmith · Langfuse · RAGAS · LLM-as-Judge · Pytest |
-| **ML & NLP** | PyTorch · Hugging Face Transformers · scikit-learn · XGBoost · causal inference (IPTW) |
+| **Agents & retrieval** | LangGraph · LangChain · MCP · tool calling · structured outputs · hybrid retrieval (BM25 + dense, RRF, MMR) · Ollama · Neo4j · FAISS · pgvector |
+| **Evals & LLMOps** | hit@k · nDCG · recall@k · controlled ablations · baselines · LangSmith · Langfuse · RAGAS · LLM-as-Judge · Pytest |
+| **Models & cloud** | Qwen 3 · Llama 3 · Claude (AWS Bedrock) · AWS (EC2 GPU, S3, Lambda, SQS, IAM) · Docker · FastAPI |
+| **LLM training & data** | PyTorch · Hugging Face Transformers · fine-tuning · BPE tokenization · data mixtures · fp16/bf16 |
+| **Classic ML** | scikit-learn · XGBoost · causal inference (IPTW) |
 
 ---
 
